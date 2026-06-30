@@ -6570,6 +6570,9 @@
     "currentLanguage": {
         "message": "en"
     },
+    "tabAiChat": {
+        "message": "AI Chat"
+    },
     "search": {
         "message": "Search"
     },

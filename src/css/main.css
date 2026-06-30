@@ -1149,6 +1149,18 @@ li.active .ic_mag {
     background-image: url("./../../images/icons/search-white.svg");
 }
 
+.ic_ai {
+    background-image: url("./../../images/icons/search-white.svg");
+}
+
+.ic_ai:hover {
+    background-image: url("./../../images/icons/search-white.svg");
+}
+
+li.active .ic_ai {
+    background-image: url("./../../images/icons/search-white.svg");
+}
+
 
 
 #content {

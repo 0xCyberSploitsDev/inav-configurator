@@ -1,0 +1,161 @@
+<div class="ai-panel-overlay" id="ai-panel">
+    <div class="ai-panel-resizer" id="ai-panel-resizer" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Resize panel"></div>
+    <header class="ai-panel-header">
+        <span class="ai-panel-header__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="7" width="16" height="12" rx="2"></rect>
+                <path d="M12 7V4"></path><circle cx="12" cy="3" r="1" fill="currentColor"></circle>
+                <path d="M9 13h.01M15 13h.01"></path><path d="M1 14v2M23 14v2"></path>
+            </svg>
+        </span>
+        <span class="ai-panel-title">AI Assistant</span>
+        <span class="ai-panel-model" id="ai-model-label"></span>
+        <div class="ai-header-actions">
+            <button class="ai-header-btn" id="ai-btn-clear" title="Clear chat" aria-label="Clear chat">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M10 11v6M14 11v6"></path></svg>
+            </button>
+            <button class="ai-header-btn" id="ai-btn-settings" title="Settings" aria-label="Settings">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+            <button class="ai-header-btn" id="ai-btn-close" title="Close panel" aria-label="Close panel">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="ai-panel-body" id="ai-panel-body">
+        <div class="ai-panel-empty" id="ai-empty-not-configured">
+            <span class="ai-icon-lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#37a8db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"></path></svg>
+            </span>
+            <p class="ai-text-sm">Set an API key in AI settings to start chatting with the assistant.</p>
+            <button class="ai-btn ai-btn--primary ai-btn--sm" id="ai-btn-open-settings">Open Settings</button>
+        </div>
+        <div class="ai-panel-empty" id="ai-empty-welcome">
+            <span class="ai-icon-lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#37a8db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </span>
+            <p class="ai-text-sm">Ask me anything about your INAV flight controller.</p>
+            <div class="ai-suggestions">
+                <button class="ai-suggestion" data-prompt="What can you do?">What can you do?</button>
+                <button class="ai-suggestion" data-prompt="Read the current FC status">Read the current FC status</button>
+                <button class="ai-suggestion" data-prompt="Show me the sensor readings">Show me the sensor readings</button>
+                <button class="ai-suggestion" data-prompt="Navigate to PID tuning">Navigate to PID tuning</button>
+            </div>
+        </div>
+        <div class="ai-panel-messages" id="ai-panel-messages"></div>
+        <div class="ai-panel-thinking ai-hidden" id="ai-panel-thinking">
+            <span class="ai-spinner" aria-hidden="true"></span>
+            <span>Thinking&hellip;</span>
+        </div>
+    </div>
+
+    <div class="ai-panel-error ai-hidden" id="ai-panel-error" role="alert">
+        <span class="ai-panel-error__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+        </span>
+        <span class="ai-panel-error-text" id="ai-error-text"></span>
+        <div class="ai-panel-error-actions">
+            <button class="ai-btn ai-btn--sm ai-hidden" id="ai-btn-error-settings">Settings</button>
+            <button class="ai-btn ai-btn--sm ai-hidden" id="ai-btn-error-retry">Retry</button>
+            <button class="ai-header-btn" id="ai-btn-error-dismiss" aria-label="Dismiss error" style="color:#a30000;">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <footer class="ai-panel-footer">
+        <textarea id="ai-chat-input" rows="2" placeholder="Ask the AI assistant&hellip;" class="ai-input--chat"></textarea>
+        <button class="ai-btn ai-btn--primary ai-btn--icon" id="ai-btn-send" title="Send" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"></path></svg>
+        </button>
+        <button class="ai-btn ai-btn--stop ai-hidden" id="ai-btn-cancel" title="Stop" aria-label="Cancel">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+        </button>
+    </footer>
+</div>
+
+<div class="ai-settings-overlay ai-hidden" id="ai-settings-overlay">
+    <div class="ai-settings-modal" role="dialog" aria-modal="true" aria-label="AI Settings">
+        <div class="ai-settings-header">
+            <h2 class="ai-settings-title">AI Assistant Settings</h2>
+        </div>
+        <div class="ai-settings-body">
+            <div class="ai-field">
+                <label class="ai-label">Provider</label>
+                <select class="ai-input" id="ai-settings-provider">
+                    <option value="anthropic">Anthropic Claude</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="openai-compatible">OpenAI Compatible (Ollama, LM Studio&hellip;)</option>
+                </select>
+            </div>
+
+            <div class="ai-settings-group" id="ai-settings-anthropic">
+                <div class="ai-field">
+                    <label class="ai-label">Anthropic API Key</label>
+                    <input type="password" class="ai-input" id="ai-settings-anthropic-key" placeholder="sk-ant-..." autocomplete="off" />
+                </div>
+                <div class="ai-field">
+                    <label class="ai-label">Model</label>
+                    <input class="ai-input" id="ai-settings-anthropic-model" placeholder="claude-sonnet-4-6" />
+                    <div class="ai-model-hint">
+                        <span>Recommended:</span>
+                        <button type="button" class="ai-chip" data-model="claude-opus-4-7">claude-opus-4-7</button>
+                        <button type="button" class="ai-chip" data-model="claude-sonnet-4-6">claude-sonnet-4-6</button>
+                        <button type="button" class="ai-chip" data-model="claude-haiku-4-5-20251001">claude-haiku-4-5</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-settings-group ai-hidden" id="ai-settings-openai">
+                <div class="ai-field">
+                    <label class="ai-label">OpenAI API Key</label>
+                    <input type="password" class="ai-input" id="ai-settings-openai-key" placeholder="sk-..." autocomplete="off" />
+                </div>
+                <div class="ai-field">
+                    <label class="ai-label">Model</label>
+                    <input class="ai-input" id="ai-settings-openai-model" placeholder="gpt-5" />
+                    <div class="ai-model-hint">
+                        <span>Recommended:</span>
+                        <button type="button" class="ai-chip" data-model="gpt-5">gpt-5</button>
+                        <button type="button" class="ai-chip" data-model="gpt-5-mini">gpt-5-mini</button>
+                        <button type="button" class="ai-chip" data-model="o4-mini">o4-mini</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-settings-group ai-hidden" id="ai-settings-openai-compatible">
+                <div class="ai-field">
+                    <label class="ai-label">Base URL</label>
+                    <input class="ai-input" id="ai-settings-compat-url" placeholder="http://localhost:11434" autocomplete="off" />
+                </div>
+                <div class="ai-field">
+                    <label class="ai-label">API Key (optional)</label>
+                    <input type="password" class="ai-input" id="ai-settings-compat-key" placeholder="optional" autocomplete="off" />
+                </div>
+                <div class="ai-field">
+                    <label class="ai-label">Model</label>
+                    <input class="ai-input" id="ai-settings-compat-model" placeholder="qwen2.5-coder:7b" />
+                    <div class="ai-model-hint">
+                        <span>Recommended:</span>
+                        <button type="button" class="ai-chip" data-model="qwen2.5-coder:7b">qwen2.5-coder:7b</button>
+                        <button type="button" class="ai-chip" data-model="llama3.2:3b">llama3.2:3b</button>
+                        <button type="button" class="ai-chip" data-model="mistral:7b">mistral:7b</button>
+                        <button type="button" class="ai-chip" data-model="deepseek-r1:8b">deepseek-r1:8b</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-field">
+                <label class="ai-label">System Prompt Override</label>
+                <textarea class="ai-textarea" id="ai-settings-system-prompt" rows="4" placeholder="Leave empty to use the default INAV system prompt"></textarea>
+            </div>
+
+            <div class="ai-warning">API keys are stored in your browser's localStorage (unencrypted). Only use this on a trusted machine.</div>
+        </div>
+        <div class="ai-settings-footer">
+            <button class="ai-btn" id="ai-settings-cancel" type="button">Cancel</button>
+            <button class="ai-btn ai-btn--primary" id="ai-settings-save" type="button">Save</button>
+        </div>
+    </div>
+</div>

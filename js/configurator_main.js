@@ -51,6 +51,7 @@ import advancedTuningTab from './../tabs/advanced_tuning';
 import onboardLoggingTab from  './../tabs/onboard_logging';
 import cliTab from './../tabs/cli';
 import searchTab from './../tabs/search';
+import aiChatTab from './../tabs/ai_chat';
 import dialog from './dialog'
 
 window.$ = $;
@@ -268,6 +269,9 @@ $(function() {
                             break;
                         case 'search':
                             searchTab.initialize(content_ready);
+                            break;
+                       case 'ai_chat':
+                            aiChatTab.initialize(content_ready);
                             break;
                        case 'javascript_programming':
                            javascriptProgrammingTab.initialize(content_ready);

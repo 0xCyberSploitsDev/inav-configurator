@@ -19,7 +19,8 @@ var GUI_control = function () {
         'firmware_flasher',
         'mission_control',
         'sitl',
-        'help'
+        'help',
+        'ai_chat'
     ];
     this.defaultAllowedTabsWhenConnected = [
         'failsafe',
@@ -47,7 +48,8 @@ var GUI_control = function () {
         'programming',
         'javascript_programming',
         'ez_tune',
-        'search'
+        'search',
+        'ai_chat'
     ];
     this.allowedTabs = this.defaultAllowedTabsWhenDisconnected;
 
